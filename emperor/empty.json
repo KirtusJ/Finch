@@ -1,0 +1,11 @@
+{
+  "functions": [
+    {
+      "name": "empty",
+      "about": "Single-input range contract for a Finch route detector. Both variants are intentionally tested against this same contract.",
+      "in": [["n", "u32"]],
+      "out": "i32",
+      "gives": ["result >= 0", "result <= 1"]
+    }
+  ]
+}

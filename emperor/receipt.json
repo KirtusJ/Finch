@@ -1,0 +1,95 @@
+{
+  "inputs": {
+    "finch.txt": "025a197c1f242ead502e7c39829899b5ba1ef52bcb237da33e302ac6a39cf338",
+    "empty.json": "2b0cde8ab3d06b41b3231cf12f8b34e7ddc500a6fe2fcc046b6842d6b3d0c9eb",
+    "outcomes.csv": "8759373df6799a4f07e14396b1ed3adda888b5cd86bb1b88a52e887b23751626",
+    "pins.json": "68071ef4af055df10af41b75cda69ae6c2fecf46ba5704e7d0229f114d9128d8"
+  },
+  "supported": 34,
+  "route_histogram_0_to_3": [
+    94,
+    22,
+    10,
+    2
+  ],
+  "minimal_cuts": [
+    1,
+    18,
+    28,
+    34,
+    44
+  ],
+  "humboldt": {
+    "finch.hb": {
+      "bytes": 368,
+      "sha256": "53bf24628ac96e4ad30df3b8a51a3ca4b65f88226c7b93aba08286159dff47c3"
+    },
+    "finch.eh02": {
+      "bytes": 4218,
+      "sha256": "c84a6d25088dcd1bda6e5a989ea3a6f06cc7c213b08a1b0e30721a61b44d745a"
+    }
+  },
+  "family": {
+    "zero": {
+      "machine_code": "83ff0119c0f7d8c3",
+      "emperor_status": 0,
+      "splendida_status": 0,
+      "splendida_response": "535030310000000083ff0119c0f7d8c3",
+      "canary_module_sha256": "c9f12733781bd49ac9d2bbb91a7fb6bbab67ce78399ee771604dbe66ecf22da4",
+      "native_results": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "misclassified_masks": []
+    },
+    "mutant": {
+      "machine_code": "83ff0219c0f7d8c3",
+      "emperor_status": 1,
+      "splendida_status": 1,
+      "splendida_response": "010000000100",
+      "canary_module_sha256": "9ffe9a66ec54bac9c2519f11f9ee07e242e6fd94a4545619e8a8fbc730762341",
+      "native_results": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "misclassified_masks": [
+        2,
+        6,
+        10,
+        12,
+        14,
+        20,
+        24,
+        36,
+        40,
+        52,
+        56,
+        66,
+        70,
+        74,
+        76,
+        78,
+        84,
+        88,
+        100,
+        104,
+        116,
+        120
+      ]
+    },
+    "trailing_byte_status": 2,
+    "native_inputs": [
+      0,
+      1,
+      2,
+      3,
+      4294967295
+    ]
+  }
+}

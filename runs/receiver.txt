@@ -1,0 +1,22 @@
+PASS 128 native observations match all recorded rows and workspace digests
+PASS locked history, assessment, wrong-case refusal, and repin with zero drift on five handoff-related rows and no support
+REJECT dangling target, native status 1
+REJECT changed source, native status 2
+REJECT changed relation, native status 2
+REJECT changed reliance, native status 13
+REJECT changed claim rule, native status 15
+REJECT unsettled source, native status 11
+REJECT objection detached, native status 14
+REJECT changed route rule, native status 16
+REJECT changed pin version, native status 3
+REJECT invalid generation, native status 1
+LIMIT changed claim prose, native row unchanged, different workspace digest
+LIMIT removed baseline, native row unchanged, different workspace digest
+ACCEPT all 896 mask/cursor pairs, 1792 branch slots, 448 unique single-source withdrawals
+34 masks have support, 94 have none
+Minimal losses in measured rows: [1, 18, 28, 34, 44]
+REJECT missing start, missing successor MissingEdge { from: State { mask: 95, cursor: 5 }, to: State { mask: 127, cursor: 6 } }, insufficient search space
+REJECT empty direct claim drift: Local { at: State { mask: 1, cursor: 1 }, reason: "measured support differs from cut rule" }
+REJECT any relevant drift: Local { at: State { mask: 2, cursor: 2 }, reason: "measured support differs from cut rule" }
+REJECT bad pin count: Local { at: State { mask: 34, cursor: 6 }, reason: "incorrect direct drift" }
+REJECT each of 128 single support-bit inversions

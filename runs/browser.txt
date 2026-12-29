@@ -1,0 +1,9 @@
+Chromium 151.0.7922.34
+PASS · 13 widths × 4 views, expected graph links and page width
+PASS · nested keyboard focus, method, external receiver, paired exercise, filters, control, review validation
+PASS · workspace, parent comparison, baseline, packet, pair, guest and text rendering
+PASS · bad context, invalid shape, invalid UTF-8, oversized file, duplicate key, decimal and exponential versions refused
+PASS · 129 DOM states, 129 exact pairs and 129 applied review drafts
+PASS · minimal actions {'loss': 114, 'restore': 178, 'extra': 2}
+PASS · four file round-trips via CLI, same-generation swap and duplicate apply rejected
+PASS · no page errors or HTTP(S) requests observed during the exercise

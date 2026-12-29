@@ -1,0 +1,105 @@
+# Finch receiver, for Tailorbird-OS/lib/lattice.txt at cb26949.
+# Only the fixed exercise graph is in scope. General document validity is not enough.
+use lattice
+data KEYS = "itcrpwu"
+
+# Match each expected pin exactly once, regardless of ordering.
+fn listed(d, row, names) {
+    i = find_pin(d, row)
+    if i < 0 or not d[D_LIVE][i] { return 0 }
+    a = d[D_EDGES][i]
+    links = elements(part(d[D_ROWS][i], "links"))
+    if len(a) != count(names, ' ') - 1 { return 0 }
+    consumed = 0
+    for j in 0 .. len(a) {
+        if word(links[j],"type") != "uses" or part(links[j],"propagate") != "false" { return 0 }
+        key = join3(" ", d[D_TAGS][a[j]], " ")
+        pos = where_is(names, key, 0, 0)
+        if pos < 0 { return 0 }
+        flag = 1 << count(names[0 : pos], ' ')
+        if consumed & flag { return 0 }
+        consumed = consumed | flag
+    }
+    return 1
+}
+fn drift(d, k) { return d[D_DRIFT][find_pin(d, k)] }
+fn fact(d, i, k) { return word(part(d[D_ROWS][i], "facts"), k) }
+fn route(d, k) {
+    i = current_of(d, k)
+    edges = d[D_EDGES][i]
+    if fact(d, i, "rule") != "all" or len(edges) != 3 { return -1 }
+    for j in 0 .. len(edges) {
+        head = current_of(d, d[D_ID][edges[j]])
+        if fact(d, head, "reliance") != "ACTIVE" { return 0 }
+    }
+    return 1
+}
+fn main(t, action) {
+    d = read_book(t, -1)
+    if kind(d) == 0 { put("invalid workspace") return 1 }
+    if action == "echo" { put(d[D_RAW]) return 0 }
+    if word(d[D_RAW], "name") != "Finch · Reed Point" or len(d[D_OPEN]) != 0 { return 11 }
+    repin = action == "repinned"
+    if repin {
+        if not listed(d, "photo@2", " i@1 t@2 c@1 ") { return 2 }
+        if not listed(d, "tag@2", " i@1 t@2 r@1 ") { return 3 }
+        if not listed(d, "field@2", " i@1 p@1 w@2 ") { return 4 }
+        if not listed(d, "claim@2", " photo@2 tag@2 field@2 ") { return 5 }
+        if not listed(d, "handoff@2", " claim@2 brief@1 ") { return 6 }
+    } else {
+        if not listed(d, "photo@1", " i@1 t@1 c@1 ") { return 2 }
+        if not listed(d, "tag@1", " i@1 t@1 r@1 ") { return 3 }
+        if not listed(d, "field@1", " i@1 p@1 w@1 ") { return 4 }
+        if not listed(d, "claim@1", " photo@1 tag@1 field@1 ") { return 5 }
+        if not listed(d, "handoff@1", " claim@1 brief@1 ") { return 6 }
+    }
+    if not listed(d, "weather@1", " u@1 ") { return 7 }
+    end = current_of(d, "handoff")
+    trace = distances(d, end, 0)
+    mask = 0
+    for j in 0 .. len(KEYS) {
+        k = KEYS[j : j + 1]
+        i = by_version(d, k, 1)
+        h = current_of(d, k)
+        if i < 0 or h < 0 { return 8 }
+        if fact(d,i,"reliance") != "ACTIVE" or len(d[D_EDGES][i]) or len(d[D_EDGES][h]) { return 12 }
+        if i != h {
+            if h != by_version(d,k,2) or fact(d,h,"reliance") != "WITHDRAWN" { return 13 }
+            mask = mask | (1 << j)
+        }
+        if repin { i = h }
+        expect = 3
+        if k == "u" { expect = -1 }
+        if trace[i] != expect or distances(d, i, 1)[end] != expect { return 9 }
+    }
+    x = find_pin(d, "dissent@1")
+    origin = find_pin(d, "claim@1")
+    claim = current_of(d,"claim")
+    if x < 0 or origin < 0 or trace[x] != -1 or distances(d,origin,1)[x] != 1 { return 14 }
+    if fact(d, claim, "rule") != "any" { return 15 }
+    a = route(d,"photo")
+    b = route(d,"tag")
+    c = route(d,"field")
+    if a < 0 or b < 0 or c < 0 { return 16 }
+    usable = a or b or c
+    if repin {
+        if mask != 34 or distances(d,claim,1)[x] != -1 { return 17 }
+        put(decimal(drift(d,"photo@2")),",",decimal(drift(d,"tag@2")),",",decimal(drift(d,"field@2")),",")
+        put(decimal(drift(d,"claim@2")),",",decimal(drift(d,"handoff@2")),",",decimal(usable))
+        return 0
+    }
+    if action == "judge" {
+        if mask != 34 or usable { return 10 }
+        fields_ = list(3)
+        fields_[0] = "Revisit"
+        fields_[1] = "Both electronic records cite t@1 and the observer cites w@1. The active revisions withdraw both checks. No route supports the before-noon claim. Reopen the timing question and retain the original record. This does not establish absence."
+        fields_[2] = "Finch test receiver"
+        put(judgment(d, origin, fields_, "2026-05-14T20:15:00Z"))
+        return 0
+    }
+    if action != "inspect" { return 18 }
+    put(decimal(mask), ",", decimal(drift(d, "photo@1")), ",", decimal(drift(d, "tag@1")), ",")
+    put(decimal(drift(d, "field@1")), ",", decimal(drift(d, "claim@1")), ",", decimal(drift(d, "handoff@1")), ",")
+    put(decimal(drift(d, "weather@1")), ",", decimal(usable))
+    return 0
+}

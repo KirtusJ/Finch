@@ -1,0 +1,1 @@
+{"cycle":[],"direct":[{"drift":1,"head":2,"noCanon":false,"propagate":false,"source":"photo","to":"t","type":"uses","version":1},{"drift":1,"head":2,"noCanon":false,"propagate":false,"source":"tag","to":"t","type":"uses","version":1}],"indirect":["claim","dissent","handoff"],"orphan":[],"unsettled":[]}

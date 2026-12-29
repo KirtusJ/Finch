@@ -1,0 +1,333 @@
+PASS · package member hashes match SHA256SUMS
+→ python3 -B check.py --native
+PASS · 128 ordered masks, four implementation tables, five minimal cuts, 178 restorations, 65 distinct packets
+PASS · fixture receipts, guest case, returned file, screen capture and 22 one-route mutant errors
+PASS · native Lattice across 128 states + extra re-pin, negative controls and paired handoff
+PASS · First Light live and locked views, guest assessment joined to exact claim in desktop Lattice
+PASS · wrong source, misbound history, altered judgment, repinned prose, changed diagnostic targets and safe record rendering
+→ python3 -B emperor/test_replay.py -v
+test_bad_witness (__main__.SavedProjectionTests.test_bad_witness) ... ok
+test_change_one_verdict_or_cut (__main__.SavedProjectionTests.test_change_one_verdict_or_cut) ... ok
+test_drop_any_mutant_error (__main__.SavedProjectionTests.test_drop_any_mutant_error) ... ok
+test_original (__main__.SavedProjectionTests.test_original) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.090s
+
+OK
+→ python3 -B emperor/replay.py --family <family>
+{
+  "inputs": {
+    "finch.txt": "025a197c1f242ead502e7c39829899b5ba1ef52bcb237da33e302ac6a39cf338",
+    "empty.json": "2b0cde8ab3d06b41b3231cf12f8b34e7ddc500a6fe2fcc046b6842d6b3d0c9eb",
+    "outcomes.csv": "8759373df6799a4f07e14396b1ed3adda888b5cd86bb1b88a52e887b23751626",
+    "pins.json": "68071ef4af055df10af41b75cda69ae6c2fecf46ba5704e7d0229f114d9128d8"
+  },
+  "supported": 34,
+  "route_histogram_0_to_3": [
+    94,
+    22,
+    10,
+    2
+  ],
+  "minimal_cuts": [
+    1,
+    18,
+    28,
+    34,
+    44
+  ],
+  "humboldt": {
+    "finch.hb": {
+      "bytes": 368,
+      "sha256": "53bf24628ac96e4ad30df3b8a51a3ca4b65f88226c7b93aba08286159dff47c3"
+    },
+    "finch.eh02": {
+      "bytes": 4218,
+      "sha256": "c84a6d25088dcd1bda6e5a989ea3a6f06cc7c213b08a1b0e30721a61b44d745a"
+    }
+  },
+  "family": {
+    "zero": {
+      "machine_code": "83ff0119c0f7d8c3",
+      "emperor_status": 0,
+      "splendida_status": 0,
+      "splendida_response": "535030310000000083ff0119c0f7d8c3",
+      "canary_module_sha256": "c9f12733781bd49ac9d2bbb91a7fb6bbab67ce78399ee771604dbe66ecf22da4",
+      "native_results": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "misclassified_masks": []
+    },
+    "mutant": {
+      "machine_code": "83ff0219c0f7d8c3",
+      "emperor_status": 1,
+      "splendida_status": 1,
+      "splendida_response": "010000000100",
+      "canary_module_sha256": "9ffe9a66ec54bac9c2519f11f9ee07e242e6fd94a4545619e8a8fbc730762341",
+      "native_results": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "misclassified_masks": [
+        2,
+        6,
+        10,
+        12,
+        14,
+        20,
+        24,
+        36,
+        40,
+        52,
+        56,
+        66,
+        70,
+        74,
+        76,
+        78,
+        84,
+        88,
+        100,
+        104,
+        116,
+        120
+      ]
+    },
+    "trailing_byte_status": 2,
+    "native_inputs": [
+      0,
+      1,
+      2,
+      3,
+      4294967295
+    ]
+  }
+}
+→ bash proof/check.sh
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+e22737a2c162c9cfb82b4dfa79d28498c8b49b2bbd32223e60d37042db5a6363  Finch.lean
+'Finch.live_iff' depends on axioms: [propext, Quot.sound]
+'Finch.support_iff' depends on axioms: [propext, Quot.sound]
+'Finch.cut_iff' depends on axioms: [propext, Quot.sound]
+'Finch.withdrawal_antitone' depends on axioms: [propext, Quot.sound]
+'Finch.duplicate_unchanged' depends on axioms: [propext]
+'Finch.shared_failure' depends on axioms: [propext, Quot.sound]
+'Finch.mem_restore' depends on axioms: [propext, Quot.sound]
+'Finch.irreducible_iff' depends on axioms: [propext, Quot.sound]
+'Finch.minimalCut_iff' depends on axioms: [propext, Quot.sound]
+'Finch.mem_after' depends on axioms: [propext, Quot.sound]
+'Finch.recovers_mono' depends on axioms: [propext, Quot.sound]
+'Finch.recovers_iff' depends on axioms: [propext, Quot.sound]
+'Finch.minimalRepair_iff' depends on axioms: [propext, Quot.sound]
+'Finch.repair_witness' depends on axioms: [propext, Quot.sound]
+'Finch.matches_rule' does not depend on any axioms
+'Finch.withdraw_bits' depends on axioms: [propext, Quot.sound]
+'Finch.matches_bits' depends on axioms: [propext, Quot.sound]
+'Finch.weather_control' depends on axioms: [propext, Quot.sound]
+'Finch.lose_clock' depends on axioms: [propext, Quot.sound]
+'Finch.lose_identity' depends on axioms: [propext, Quot.sound]
+'Finch.minimal_masks' depends on axioms: [propext]
+'Finch.surviving_count' depends on axioms: [propext]
+'Finch.complete_masks' depends on axioms: [propext, Quot.sound]
+'Finch.numbered_obstructions' depends on axioms: [propext]
+'Finch.contains_obstruction' depends on axioms: [propext, Quot.sound]
+'Finch.complete_repairs' depends on axioms: [propext, Quot.sound]
+'Finch.small_mem' depends on axioms: [propext, Quot.sound]
+'Finch.mask_test' depends on axioms: [propext, Quot.sound]
+'Finch.mask_zero' depends on axioms: [propext, Quot.sound]
+'Finch.mask_full' depends on axioms: [propext, Quot.sound]
+'Finch.numbered_routes' depends on axioms: [propext]
+'Finch.route_masks' depends on axioms: [propext, Quot.sound]
+'Finch.loss_masks' depends on axioms: [propext, Quot.sound]
+'Finch.rebind_support' depends on axioms: [propext, Quot.sound]
+'Finch.refresh_clears_drift' depends on axioms: [propext, Quot.sound]
+'Finch.blocked_iff' depends on axioms: [propext, Quot.sound]
+'Finch.mechanical_repin' depends on axioms: [propext, Quot.sound]
+'Finch.watch_control' depends on axioms: [propext, Quot.sound]
+'Finch.mismatch_iff' depends on axioms: [propext, Quot.sound]
+'Finch.stale_control' depends on axioms: [propext, Quot.sound]
+'Finch.mismatch_list_insufficient' depends on axioms: [propext, Quot.sound]
+PASS: 41 theorem declarations checked
+8f3880e005061a8b4d2c59f419e5851f772e7f3257e274dd6192b8a9db786e75  table.csv
+8258a8d2508c310cbc4bb6a99888644dba874894a6dd33300eb5d5974861bd15  repairs.csv
+PASS: both regenerated CSV files match byte for byte
+→ python3 -B test_history.py --browser
+PASS · grandparent, supersession, sibling-only citation, removal, rollback, hostile text, unrelated output, saved selection
+PASS · 9 standalone reads including depth boundary, 11 mutations refused, disclosure guard and CLI export
+LIMIT · coherent deletion passes self-check. Independent snapshot digest and original source each reject it.
+PASS · 212 history comparisons including repeated output selections · mesh oracle, CLI and JS
+PASS · browser file picker showed all 9 histories and refused 10 inconsistent projections
+→ python3 -B -m unittest test.test_first_light test.test_handoff test.test_judgments test.test_review_context test.test_workspace
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 0.553s
+
+OK
+→ python3 -B build.py --out <temporary>/Finch.html
+{
+  "edges": 448,
+  "losses": {
+    "i": 34,
+    "t": 18,
+    "c": 6,
+    "r": 6,
+    "p": 10,
+    "w": 10,
+    "u": 0
+  },
+  "distinctPackets": 65,
+  "checked": 128,
+  "additionalRepin": 1,
+  "cardinalities": {
+    "0": 94,
+    "1": 22,
+    "2": 10,
+    "3": 2
+  },
+  "supported": 34,
+  "minimalCuts": [
+    1,
+    18,
+    28,
+    34,
+    44
+  ],
+  "recheck": 126,
+  "supportWithWarning": 32,
+  "minimalRestorationPairs": 178,
+  "impact": {
+    "i": [
+      "field",
+      "photo",
+      "tag",
+      "claim",
+      "dissent",
+      "handoff"
+    ],
+    "t": [
+      "photo",
+      "tag",
+      "claim",
+      "dissent",
+      "handoff"
+    ],
+    "c": [
+      "photo",
+      "claim",
+      "dissent",
+      "handoff"
+    ],
+    "r": [
+      "tag",
+      "claim",
+      "dissent",
+      "handoff"
+    ],
+    "p": [
+      "field",
+      "claim",
+      "dissent",
+      "handoff"
+    ],
+    "w": [
+      "field",
+      "claim",
+      "dissent",
+      "handoff"
+    ],
+    "u": [
+      "weather"
+    ]
+  },
+  "paths": {
+    "i": [
+      "i",
+      "field",
+      "claim",
+      "handoff"
+    ],
+    "t": [
+      "t",
+      "photo",
+      "claim",
+      "handoff"
+    ],
+    "c": [
+      "c",
+      "photo",
+      "claim",
+      "handoff"
+    ],
+    "r": [
+      "r",
+      "tag",
+      "claim",
+      "handoff"
+    ],
+    "p": [
+      "p",
+      "field",
+      "claim",
+      "handoff"
+    ],
+    "w": [
+      "w",
+      "field",
+      "claim",
+      "handoff"
+    ],
+    "u": []
+  }
+}
+Finch.html 6323932 c7f0bc74cbe78410c01456937455bbf91b0d401386556a0bf185208f3dca5665
+PASS · native rebuild matches packaged HTML byte for byte
+→ python3 -B test_reader.py
+Chromium 151.0.7922.34
+PASS · finch · 133 queries, 1596 records, 400 warnings, 132 judgments
+PASS · generated · 17 queries, 200 records, 13 warnings, 11 judgments
+PASS · upstream · 62 queries, 1103 records, 297 warnings, 6 judgments
+PASS · both readers refused an absent output at a lock, a missing revision and a missing lock
+PASS · 212 browser previews matched Lattice on all compared fields
+→ python3 -B test_browser.py
+Chromium 151.0.7922.34
+PASS · 13 widths × 4 views, expected graph links and page width
+PASS · nested keyboard focus, method, external receiver, paired exercise, filters, control, review validation
+PASS · workspace, parent comparison, baseline, packet, pair, guest and text rendering
+PASS · bad context, invalid shape, invalid UTF-8, oversized file, duplicate key, decimal and exponential versions refused
+PASS · 129 DOM states, 129 exact pairs and 129 applied review drafts
+PASS · minimal actions {'loss': 114, 'restore': 178, 'extra': 2}
+PASS · four file round-trips via CLI, same-generation swap and duplicate apply rejected
+PASS · no page errors or HTTP(S) requests observed during the exercise
+→ python3 -B lab/replay.py --native
+PASS 128 native observations match all recorded rows and workspace digests
+PASS locked history, assessment, wrong-case refusal, and repin with zero drift on five handoff-related rows and no support
+REJECT dangling target, native status 1
+REJECT changed source, native status 2
+REJECT changed relation, native status 2
+REJECT changed reliance, native status 13
+REJECT changed claim rule, native status 15
+REJECT unsettled source, native status 11
+REJECT objection detached, native status 14
+REJECT changed route rule, native status 16
+REJECT changed pin version, native status 3
+REJECT invalid generation, native status 1
+LIMIT changed claim prose, native row unchanged, different workspace digest
+LIMIT removed baseline, native row unchanged, different workspace digest
+ACCEPT all 896 mask/cursor pairs, 1792 branch slots, 448 unique single-source withdrawals
+34 masks have support, 94 have none
+Minimal losses in measured rows: [1, 18, 28, 34, 44]
+REJECT missing start, missing successor MissingEdge { from: State { mask: 95, cursor: 5 }, to: State { mask: 127, cursor: 6 } }, insufficient search space
+REJECT empty direct claim drift: Local { at: State { mask: 1, cursor: 1 }, reason: "measured support differs from cut rule" }
+REJECT any relevant drift: Local { at: State { mask: 2, cursor: 2 }, reason: "measured support differs from cut rule" }
+REJECT bad pin count: Local { at: State { mask: 34, cursor: 6 }, reason: "incorrect direct drift" }
+REJECT each of 128 single support-bit inversions
+PASS · requested replay steps completed
+PASS · 64 seeds × 16 edit operations × live and saved views · 128 one-file checks · 338 history rows

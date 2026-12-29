@@ -1,0 +1,8 @@
+ACCEPT all 896 mask/cursor pairs, 1792 branch slots, 448 unique single-source withdrawals
+34 masks have support, 94 have none
+Minimal losses in measured rows: [1, 18, 28, 34, 44]
+REJECT missing start, missing successor MissingEdge { from: State { mask: 95, cursor: 5 }, to: State { mask: 127, cursor: 6 } }, insufficient search space
+REJECT empty direct claim drift: Local { at: State { mask: 1, cursor: 1 }, reason: "measured support differs from cut rule" }
+REJECT any relevant drift: Local { at: State { mask: 2, cursor: 2 }, reason: "measured support differs from cut rule" }
+REJECT bad pin count: Local { at: State { mask: 34, cursor: 6 }, reason: "incorrect direct drift" }
+REJECT each of 128 single support-bit inversions

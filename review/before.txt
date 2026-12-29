@@ -1,0 +1,10 @@
+grandparent
+default pair verified, no original reason [(3, 0, []), (2, 1, [])]
+earlier 1 [(3, 0, []), (1, 7, [('dissent', 1, 'Disagree', 'claim', 1)])]
+lock [(1, 0, [('dissent', 1, 'Disagree', 'claim', 1)])]
+superseded
+default pair verified, no original reason [(2, 0, [('dissent', 2, 'Reviewed', 'claim', 1)]), (1, 1, [('dissent', 2, 'Reviewed', 'claim', 1)])]
+earlier 1 [(2, 0, [('dissent', 2, 'Reviewed', 'claim', 1)]), (1, 1, [('dissent', 2, 'Reviewed', 'claim', 1)])]
+lock [(1, 0, [('dissent', 1, 'Disagree', 'claim', 1)])]
+whole objection absent e00a03758ccf3be0d4455ba59542c33f5f078249cbf2cd1665a1fc51dcf01bc5 same packet 6242 39e4c1faab1dfd1f57de2d5b5783ad351caa289641bd9ae317e036819e418645
+rollback 932cbd5663931b2a8c95978d0e98a49cb68815a58ada80d1fa95fe3f730a5dca zero lock diff, zero packet warnings, both withdrawals retained in full history

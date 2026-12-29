@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-29",
+  "core": [
+    {
+      "repo": "acr-protocol",
+      "commit": "532032da7f9b6182f3da14076672cb0a590ec90f",
+      "path": "method",
+      "descriptorMatches": true,
+      "sha256": {
+        "MODULES/01_Core/SOURCE/Specification.md": "649211ff2d765e06b5d5eb31dc80af6f97aedea242f2dcb5b77b3fa270ef34d6",
+        "SUPPLEMENTS/Core_Conditional/Command_Interface.md": "001871e7e3ffae3314b37c54cd4d923a83bf62331947e9731a60de0da2a0c68b",
+        "SUPPLEMENTS/Core_Conditional/Methods_Catalog.md": "b80d9b7ee61afa93d761ae51c8f07f5eddfad599ba787ed3baae2230954bf621",
+        "SUPPLEMENTS/Core_Conditional/Record_Contracts.md": "7f487b1f0f1c94c702a80b08ec32d24adff9771faefea2440fc7baeff35294b9"
+      },
+      "source": "https://github.com/KirtusJ/acr-protocol/tree/532032da7f9b6182f3da14076672cb0a590ec90f/method"
+    },
+    {
+      "repo": "scarlett",
+      "commit": "af51f0b050501fa47e229d88adc861c35d2f6f41",
+      "path": "publications/scarlett/method",
+      "descriptorMatches": true,
+      "sha256": {
+        "MODULES/01_Core/SOURCE/Specification.md": "649211ff2d765e06b5d5eb31dc80af6f97aedea242f2dcb5b77b3fa270ef34d6",
+        "SUPPLEMENTS/Core_Conditional/Command_Interface.md": "001871e7e3ffae3314b37c54cd4d923a83bf62331947e9731a60de0da2a0c68b",
+        "SUPPLEMENTS/Core_Conditional/Methods_Catalog.md": "b80d9b7ee61afa93d761ae51c8f07f5eddfad599ba787ed3baae2230954bf621",
+        "SUPPLEMENTS/Core_Conditional/Record_Contracts.md": "7f487b1f0f1c94c702a80b08ec32d24adff9771faefea2440fc7baeff35294b9"
+      },
+      "source": "https://github.com/KirtusJ/scarlett/tree/af51f0b050501fa47e229d88adc861c35d2f6f41/publications/scarlett/method"
+    }
+  ],
+  "tools": {
+    "Humboldt": "32e42db79d6a222f8ee434e8cf417022855d6b6c",
+    "Emperor": "623e13657eeaa76757afd4e41591a4212247db1b",
+    "Splendida": "229b72d5b2b566f139eb50a7de7455df45afa2bc",
+    "Canary": "c4fff4b2cd0ab9afb8341ff56eb597610a6aa665",
+    "Lattice": "712071097c1ab8155fb35a4e12cdd62ff571bb07",
+    "Tailorbird-OS": "cb269496096fc30b97993efab3ea14d5721df196"
+  },
+  "usedFiles": {
+    "docs/contract.md": "972626193934009a8b10db402e4ef5b008e9e6b75b0ec72b3d663e86bd654a2d",
+    "docs/integration.md": "6cee59c358a2aa07e87dd72f6c40876022176bf2d855cd62803f3f3031b6e511",
+    "core/query.py": "da0dfce1a66b56f3506c12f861d066c67600c951aed927ddd9aef5e963526b89",
+    "core/document.py": "3fb72937cced4dead3189b88a636322f1f53d06b92766add59d728cda32da478",
+    "core/handoff.py": "4efc6ed11ae9196ebedc6cd68a47ace7b9616751048469522398df7cae2868b9",
+    "core/review.py": "fefc5f745b93a4fd9f0c503147e933ebab6a518cfa9d207ffccd2a1fba499f63",
+    "core/workspace.py": "df2fce4507dc718a9eda23e5ad1c2c7b26c43a423ecf64c9cdf8c0e8cc1b28e3",
+    "backend/build/liblattice.so": "3b95ea56b71899ed138157ecfd8321d2c069e511d141052b19cb80f5333335e6",
+    "build/humboldt": "c78645390d945f449e1641b918d857e2d8fd304234eccc57c333fe3386611294"
+  }
+}

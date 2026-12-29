@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Finch · The noon record</title>
+<style>
+/* FONTS */
+/* DESIGN */
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the exercise</a>
+<header><div class="frame row">
+<div class="brand"><svg viewBox="0 0 38 42" width="35" height="40" aria-hidden="true"><path d="M5 32C9 16 15 6 35 3C34 23 24 32 5 32Z" fill="#e4b22f"/><path d="M2 39L29 9M9 31l1-12M15 24l13-3M21 17l1-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Finch<span>ACR × Lattice</span></div>
+<nav aria-label="Views"><button data-view="desk" aria-current="page">Field desk</button><button data-view="cases">All cases</button><button data-view="review">Handoff</button><button data-view="reader">Open file</button><button data-act="method">Method <span aria-hidden="true">↗</span></button></nav>
+</div></header>
+<main id="main" class="frame" tabindex="-1">
+<section id="desk" aria-label="Field desk">
+<div class="hero">
+<div><div class="eyebrow"><span class="spot"></span>Reed Point &nbsp; / &nbsp; Field case 01 &nbsp; / &nbsp; Fictional</div>
+<h1>A finch <em>before noon?</em></h1>
+<p>“Juniper was recorded at Reed Point before noon on 14 May 2026.”</p></div>
+<div class="plate"><img src="data:image/png;base64,%%ART%%" alt="An illustrated goldfinch wearing a small band, perched on a reed"></div>
+</div>
+<div class="timeline" aria-label="Replay a scenario">
+<button data-state="0"><span>01</span>Original record</button>
+<button data-state="2"><span>02</span>Station clock lost</button>
+<button data-state="34"><span>03</span>Both clocks lost</button>
+<button data-state="128"><span>04</span>Pins updated</button>
+</div>
+<section class="board" aria-labelledby="mesh-title">
+<div class="strip"><div><h2 id="mesh-title">Evidence map</h2><span class="helper">Switch a source off to withdraw it. Open a record to inspect its pins.</span></div>
+<div class="row"><span class="casecode" id="code"></span><button class="subtle" data-act="reset" title="Restore all sources">↺ Reset</button></div></div>
+<div id="map">
+<svg id="wires" aria-hidden="true"></svg>
+<div class="sourcecol"><div class="eyebrow">Source records</div><div id="sources"></div></div>
+<div class="routecol"><div class="eyebrow">Sufficient routes</div><div id="routes"></div></div>
+<div class="findingcol"><div class="eyebrow">Current assessment</div><div id="finding" aria-live="polite"></div></div>
+</div>
+<div id="footprint"></div>
+</section>
+<div class="below">
+<article class="comment" id="objection"></article>
+<article class="next" id="options"></article>
+</div>
+</section>
+<section id="cases" hidden>
+<div class="intro"><div class="eyebrow">Bounded trial &nbsp; / &nbsp; G5</div><h1>All <em>128 cases</em></h1>
+<p>Seven records, each active or withdrawn. Select a square to inspect that exact combination in the field desk. These counts describe the experiment, without estimating the likelihood of a sighting.</p></div>
+<div class="casegrid"><section class="panel"><div class="split"><h2>Surviving routes</h2><button class="link" data-act="csv">Save table ↓</button></div>
+<div id="filters"></div><div id="squares"></div><div id="hoverline" aria-live="polite"></div>
+<p class="fine">The decimal code is a bit mask. Read I, T, C, R, P, W, U from low to high bit. A set bit withdraws that source. Weather doubles the count without changing any route.</p>
+</section><section class="panel"><h2>Five minimal cuts</h2><p>Each set breaks every route. Reinstating any one member restores at least one route in that case.</p><div id="cuts"></div></section></div>
+<div id="compare" class="panel"></div>
+<section class="exercise"><div><div class="eyebrow">One packet · Two sources</div><h2>Could a reviewer’s objection disappear?</h2><p>See what changes when you ask for the incoming side of a handoff.</p></div>
+<button data-act="blind" class="cta">Try the packet test →</button></section>
+<section class="checklist"><div class="eyebrow">Challenge the shortcut</div><h2>What can a warning tell you?</h2><div id="challenge"></div></section>
+</section>
+<section id="review" hidden>
+<div class="intro"><div class="eyebrow">Working record &nbsp; / &nbsp; G6</div><h1>The editor’s <em>handoff</em></h1>
+<p>Keep the evidence, objections and judgment separate. The archive editor retains the publication decision. This exercise sends nothing.</p></div>
+<div class="casegrid reviewgrid">
+<section class="panel"><div id="situation"></div>
+<div class="form">
+<label for="outcome">Your judgment on the cited claim</label>
+<select id="outcome"><option value="">Select a review outcome</option><option>Revisit</option><option>Disagree</option><option>Reviewed</option></select>
+<label for="reason">Reason and limits</label>
+<textarea id="reason" placeholder="Which exact records did you check? What still needs attention?" rows="5" maxlength="1800"></textarea>
+<div class="split"><button data-act="draft" class="link">Use a scoped draft</button><span id="length" class="fine"></span></div>
+<button data-act="batch" class="cta" disabled>Save Lattice review batch ↓</button>
+<p id="formhint" class="fine"></p>
+</div></section>
+<section class="panel"><h2>Evidence to take with you</h2>
+<p>Download the complete workspace for Lattice. A packet follows outgoing citations. Review context finds incoming assessments on those exact versions.</p>
+<div id="files"></div>
+<details><summary>How to use the review batch</summary><p>Keep the original export. On a copy of the matching workspace, use Lattice’s <code>apply</code> command with the saved batch. Generation and snapshot must match. This adds an assessment of the exact claim version and leaves the decision open.</p><pre>./lattice --db case.json apply review.json
+./lattice --db case.json review-context handoff</pre><p>Use the actual filenames or rename your copies to match this example. Labels are unauthenticated. No confidential data belongs in this exercise.</p></details>
+<details><summary>Pair a different Lattice project</summary><p>Use the local tool in the replay kit on a complete JSON export. Replace <code>handoff</code> with its output ID. The tool collects the current packet, its incoming reviews and the output’s parent, if present. It does not assign Finch’s bird-specific rules to other projects.</p>
+<pre>python finch.py pair case.json handoff pair.json
+python finch.py verify case.json handoff pair.json
+python finch.py reader case.json handoff read.html</pre><p>Pair files can disclose all cited content and review reasons. Keep them local unless authorized to share.</p></details><div id="binding"></div></section></div>
+</section>
+<section id="reader" hidden>
+<div class="intro"><div class="eyebrow">Local inspection &nbsp; / &nbsp; Read only</div>
+<h1>Trace a <em>handoff</em></h1>
+<p>Use a Lattice JSON file to follow exact citations and look for incoming reviews. Everything stays in this tab. This preview makes no judgment about your evidence.</p></div>
+<div class="filebar">
+  <button data-open-file id="choose-file" class="cta">Open JSON file ↑</button>
+  <input hidden id="json-file" type="file" accept=".json,application/json">
+  <span id="filename" aria-live="polite">Example · Pins updated</span>
+  <button class="link" id="clear-file">Return to example ↺</button>
+</div>
+<div id="read-error" role="alert" hidden></div>
+<div class="modes"><span class="eyebrow">Try the same handoff</span><button data-demo="workspace">Full workspace</button><button data-demo="packet">Raw packet</button><button data-demo="pair">Finch packet</button></div>
+<div class="panel" id="file-pane">
+<div id="picker">
+<div><label for="base-pick">Selection</label><select id="base-pick"></select></div>
+<div><label for="id-pick">Output record</label><select id="id-pick"></select></div>
+<div><label for="rev-pick">Revision</label><select id="rev-pick"></select></div>
+</div>
+<div id="inspection" aria-live="polite"></div>
+<div class="notice"><strong>Preview only.</strong> This display does not verify checksums or authorship. Use the native tool with the source for a checked comparison.</div>
+</div>
+<details><summary>Which files and checks are supported?</summary>
+<p>This local preview accepts a Lattice v1 workspace, a Lattice v1 packet, a Finch v2 packet or a legacy v1 pair up to 4 MiB. It follows links and review bindings in a workspace. For v2, Finch rebuilds the history index from the embedded workspace. Raw packets and legacy pairs only show reported values. It cannot retrieve omitted records.</p>
+<p>The browser uses a separate implementation. It checks selected structure and references. It does not validate the complete schema, verify digests or identify the author. To reproduce a pair against a complete source, run <code>python finch.py verify workspace.json output-id pair.json</code> in the replay kit. Duplicate keys and decimal or exponent notation on fields named <code>version</code> are refused. Ordinary JSON parsing can round numerical payload values. No source data is written back.</p>
+</details></section>
+<noscript>This local experiment uses JavaScript. Open the file in a browser with scripting enabled.</noscript>
+</main>
+<footer class="frame"><span>Finch &nbsp; / &nbsp; An experimental ACR Core field exercise</span><button data-act="method" class="link">Sources, checks &amp; limits ↗</button></footer>
+<dialog id="detail" aria-labelledby="dtitle"><div class="dialogbar"><span class="eyebrow" id="dkind"></span><button data-act="close" class="close" aria-label="Close">×</button></div><div id="dialogbody"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="application/json" id="archive">%%ARCHIVE%%</script>
+<script>
+/* ENGINE */
+/* READER */
+</script>
+<!--
+%%LICENSES%%
+-->
+</body></html>

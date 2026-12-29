@@ -1,0 +1,46 @@
+# Finch / withdrawal ledger. One bit set means a record was withdrawn.
+# I=1, T=2, C=4, R=8, P=16, W=32, U=64. Each route requires every member.
+# Count complete routes. The count makes no assertion of independence.
+const I = 1
+const T = 2
+const C = 4
+const R = 8
+const P = 16
+const W = 32
+
+fn routes(mask) {
+    camera = (mask & (I | T | C)) == 0
+    reader = (mask & (I | T | R)) == 0
+    person = (mask & (I | P | W)) == 0
+    return camera + reader + person
+}
+
+# Inspect every strict subset, including empty. This needs no monotonicity shortcut.
+fn is_cut(mask) {
+    if routes(mask) != 0 { return 0 }
+    subset = mask
+    while subset > 0 {
+        subset = (subset - 1) & mask
+        if routes(subset) == 0 { return 0 }
+    }
+    return 1
+}
+
+fn main(mode) {
+    if kind(mode) == 0 {
+        put("mask,supported,minimal_cut\n")
+        for mask in 0 .. 128 {
+            put(decimal(mask), ",", decimal(routes(mask) > 0), ",", decimal(is_cut(mask)), "\n")
+        }
+        return 0
+    }
+    if mode == "counts" {
+        for mask in 0 .. 128 { put(routes(mask)) }
+        return 0
+    }
+    # Emperor SP01. A zero route count means the support condition fails.
+    if mode == "zero" { return "\x83\xff\x01\x19\xc0\xf7\xd8\xc3" }
+    # Purposeful off-by-one control. A single surviving route is still enough.
+    if mode == "mutant" { return "\x83\xff\x02\x19\xc0\xf7\xd8\xc3" }
+    stop("mode must be counts, zero or mutant")
+}

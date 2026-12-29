@@ -1,0 +1,36 @@
+{
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "image_sha256": "5b178fb25a585c72bb4ea0cff87d6b9310c54e753808ee01e460a12beb569533",
+  "vm_helper_sha256": "c05a011e98166088c4f4abf418960685c88d48971a47ef99e694a7f58eff6fea",
+  "hypervisor": "TCG",
+  "guest": "Tailorbird OS 1.1.0",
+  "firmware_sha256": {
+    "OVMF_CODE_4M.fd": "624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0",
+    "OVMF_VARS_4M.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+  },
+  "machine": "q35, max, 2 CPUs, 1280 MiB, UEFI, no NIC",
+  "serial_after_gate": [
+    "disk 0: virtio disk, 89 MiB",
+    "disk 1: virtio disk, 33 MiB",
+    "There is no network card this system knows.",
+    "network: Not connected. This computer has no network card.",
+    "A new shelf is made.",
+    "ready after 2454 ms"
+  ],
+  "commands": [
+    "cd /disks/FINCH",
+    "run pins.hb finch.jsn =inspect --memory 250000000 --output row.csv",
+    "run pins.hb finch.jsn =judge --memory 250000000 --output new.jsn",
+    "cp new.jsn /notes/Lattice.json",
+    "cp /notes/Lattice.json round.jsn",
+    "ls"
+  ],
+  "hb03_sha256": "ad7879e323fbc91123ee11cc7771bacfb35f42ca9500f94394da876633e30a35",
+  "case_sha256": "edae4a038034b1a38e9fdcfe03e671ce283c3697ad1d620bca0ff2e47ac690e5",
+  "row": "34,1,1,1,0,0,0,0",
+  "assessment_bytes": 8800,
+  "assessment_sha256": "301d73a2033121dffd32234890848749b6eefc6194d8e505f4dd2516a43a70a2",
+  "guest_file_equals_notes_copy_equals_host": true,
+  "review_png_sha256": "541e611024202b2b988f4e29860fb5ed0f1887f0a0ab1a6e84b494cdb07cb291",
+  "scope": "FAT import, two executions, returned file and byte comparison. Review image requires visual inspection."
+}

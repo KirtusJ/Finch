@@ -1,0 +1,9 @@
+test_bad_witness (__main__.SavedProjectionTests.test_bad_witness) ... ok
+test_change_one_verdict_or_cut (__main__.SavedProjectionTests.test_change_one_verdict_or_cut) ... ok
+test_drop_any_mutant_error (__main__.SavedProjectionTests.test_drop_any_mutant_error) ... ok
+test_original (__main__.SavedProjectionTests.test_original) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.256s
+
+OK
