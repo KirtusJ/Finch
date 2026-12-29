@@ -1,0 +1,7 @@
+# Finch F2 · adversarial review record
+
+29 December 2026 · author-led ten-minute follow-up · partial review. The owner commissioned a historical dissent repair and publication to KirtusJ/Finch. Earlier F1 constraints describe the previous exercise.
+
+**G1 · target and motion.** Can a recipient find every retained, valid Lattice Disagree and Revisit assessment on an exact record cited by any stored revision of a chosen output, from one Finch export alone? Supply exact reason, decision author, review and subject versions. Separate the selected context from the archive. Never promote a detached note to a judgment. Preserve the original Lattice packet for interoperability. The artifact under review includes CLI, browser, format and disclosure boundary. Real provenance, unrecorded dissent, review effectiveness and general certification remain outside scope.
+
+**Acceptance before implementation.** Replay grandparent, changed decision, deletion and rollback controls. Challenge forks, withdrawn bindings, named selections, altered fields, misleading summaries, unrelated subjects and hostile text. One omitted in-scope judgment, fabricated binding or stale item presented as current defeats that part. Compare against native Lattice and exercise the actual downloaded files. Try removing the objection consistently from the source as well as modifying a packet in transit. A coherent replacement can defeat unauthenticated provenance. Record that limit even if all implementation checks pass. Single author, same session, no blind trial.
